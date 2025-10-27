@@ -1,0 +1,46 @@
+@page "/events"
+@inject evantTaskMangemant.Services.EventState EventState
+@using evantTaskMangemant.Services
+
+<h3>Add a New Event</h3>
+<EditForm Model="@newEvent" OnValidSubmit="@AddEvent">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+        <div class="input-row">
+            <InputText @bind-Value="newEvent.EventName" placeholder="Event name" />
+            <InputDate @bind-Value="newEvent.EventDate" />
+            <InputText @bind-Value="newEvent.Location" placeholder="Location" />
+         </div>
+
+        <br />
+        <button type="submit">Add Event</button>
+</EditForm>
+
+
+<hr />
+
+<h3>All Events</h3>
+<Virtualize Items="@EventState.Events" Context="eventItem">
+    <EventCard 
+        EventName="@eventItem.EventName" 
+        EventDate="@eventItem.EventDate"
+        Location="@eventItem.Location" />
+</Virtualize>
+@code {
+    
+    private EventData newEvent = new EventData();
+
+    //add event to the list
+    private void AddEvent()
+    {
+        EventState.AddEvent(new EventData
+        {
+            EventName = newEvent.EventName,
+            EventDate = newEvent.EventDate,
+            Location = newEvent.Location
+        });
+
+        newEvent = new EventData(); // Reset form
+    }
+}
+

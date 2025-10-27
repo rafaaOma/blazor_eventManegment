@@ -1,0 +1,21 @@
+@page "/details/{eventName}/{eventDate:datetime}/{location}"
+
+<h3>Event Details Page</h3>
+@if (eventName != null)
+{
+    <p><strong>Event Name:</strong> @eventName</p>
+    <p><strong>Event Date:</strong> @eventDate.ToShortDateString()</p>
+    <p><strong>Location:</strong> @location</p>
+}
+else
+{
+    <p>No event selected.</p>
+}
+@code {
+    [Parameter]
+    public string? eventName { get; set; }
+    [Parameter]
+    public DateTime eventDate { get; set; }
+    [Parameter]
+    public string? location { get; set; }
+}

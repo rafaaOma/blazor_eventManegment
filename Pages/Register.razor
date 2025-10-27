@@ -1,0 +1,83 @@
+@page "/register"
+@inject evantTaskMangemant.Services.EventState EventState
+@using evantTaskMangemant.Services
+@using System.ComponentModel.DataAnnotations
+
+<h3>Register for an Event</h3>
+
+@if (EventState.Events.Count == 0)
+{
+    <p>No events available yet. Please add an event first.</p>
+}
+else
+{
+    <EditForm Model="@registration" OnValidSubmit="@register"> 
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <p>Select an event to register:</p>
+
+        <select @bind="registration.EventName">
+            <option value="">-- Select Event --</option>
+            @foreach (var e in EventState.Events)
+            {
+                <option value="@e.EventName">@e.EventName</option>
+            }
+        </select>
+
+        <br /><br />
+
+        <InputText @bind-Value="registration.UserName" placeholder="Enter your name" />
+        <ValidationMessage For="@(() => registration.UserName)" />
+        <br /><br />
+
+        <InputText @bind-Value="registration.Email" placeholder="Enter your email" />
+        <ValidationMessage For="@(() => registration.Email)" />
+        <br /><br />
+
+        <button type="submit">Submit Registration</button>
+    </EditForm>
+
+    @if (!string.IsNullOrEmpty(message))
+    {
+        <p style="color: green">@message</p>
+    }
+}
+
+@code {
+    private RegistrationModel registration = new();
+    private string? message;
+
+    private void register()
+    {
+        var selectedEvent = EventState.GetEventByName(registration.EventName);
+        if (selectedEvent == null)
+        {
+            message = "Event not found.";
+            return;
+        }
+
+        if (selectedEvent.RegisteredUsers.Contains(registration.UserName, StringComparer.OrdinalIgnoreCase))
+        {
+            message = $"User '{registration.UserName}' is already registered for '{registration.EventName}'.";
+            return;
+        }
+
+        selectedEvent.RegisteredUsers.Add(registration.UserName);
+        message = $"You have successfully registered for '{registration.EventName}'.";
+        registration = new(); // Reset form
+    }
+
+    public class RegistrationModel
+    {
+        [Required(ErrorMessage = "Please enter your name")]
+        public string UserName { get; set; }
+
+        [Required(ErrorMessage = "Please enter your email")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address")]
+        public string Email { get; set; }
+
+        [Required(ErrorMessage = "Please select an event")]
+        public string EventName { get; set; }
+    }
+}

@@ -1,0 +1,20 @@
+<div style="border: 1px solid #ccc; padding: 10px; margin: 5px 0; border-radius: 5px;">
+    <p><b>Event Name:</b> @Eventname</p>
+    <button @onclick="NavigateToDetails">View Details</button>
+</div>
+
+@code{
+    [Parameter]
+    public string Eventname {get; set;}
+    [Parameter]
+    public DateTime Eventdate {get; set;}
+    [Parameter]
+    public string Location {get; set;}
+    [Inject]
+    private NavigationManager Navigation {get; set;}
+
+    private void NavigateToDetails()
+    {
+        Navigation.NavigateTo($"/details/{Eventname}/{Eventdate.ToString("yyyy-MM-dd")}/{Location}");
+    }
+}

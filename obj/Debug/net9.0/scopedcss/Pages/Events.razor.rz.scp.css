@@ -1,0 +1,21 @@
+.input-row[b-qjvs43acgt]{
+    display: flex;
+    gap:10px;
+}
+.input-row input[b-qjvs43acgt]{
+    flex:1;
+    padding:6px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+button[b-qjvs43acgt]{
+    padding:8px 16px;
+    background-color:#0069d9;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+button:hover[b-qjvs43acgt]{
+    background-color:#0053ba;
+}
